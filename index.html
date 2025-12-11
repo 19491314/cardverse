@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CardVerse – Global Gift Card Exchange Platform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CardVerse – Your trusted platform for instant gift card exchange. Fast, secure and simple.">
+    <style>
+        :root {
+            --primary: #005FFF;
+            --primary-light: #e6f0ff;
+            --text-main: #111827;
+            --text-muted: #6B7280;
+            --bg: #F3F4F6;
+            --card-bg: #FFFFFF;
+            --border-subtle: #E5E7EB;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+            background: radial-gradient(circle at top left, #e7f0ff 0, #f9fafb 35%, #f3f4f6 100%);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .page {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 16px 16px 40px;
+        }
+
+        /* 顶部导航 */
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0 12px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: radial-gradient(circle at 20% 20%, #61C4FF, #005FFF);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: 0.04em;
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .nav-link {
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 999px;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(0,0,0,0.04);
+        }
+
+        .nav-badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(0,0,0,0.06);
+            background: rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #22C55E;
+        }
+
+        /* Hero 区 */
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+            gap: 32px;
+            padding: 32px 0 40px;
+            align-items: center;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.9);
+            border: 1px solid rgba(0,0,0,0.04);
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .hero-label-pill {
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-size: clamp(28px, 4vw, 36px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 10px;
+        }
+
+        .hero-title span {
+            color: var(--primary);
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            max-width: 420px;
+            margin-bottom: 18px;
+        }
+
+        .hero-bullets {
+            display: grid;
+            gap: 6px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .hero-bullet {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        .hero-bullet-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            background: rgba(0,95,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .btn-primary {
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: none;
+            outline: none;
+            background: linear-gradient(135deg,#005FFF,#3B82F6);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 0.03em;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 10px 30px rgba(37,99,235,0.40);
+        }
+
+        .btn-primary span.icon {
+            font-size: 14px;
+        }
+
+        .btn-secondary {
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.6);
+            background: rgba(255,255,255,0.9);
+            font-size: 13px;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .hero-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .hero-meta span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* 右侧“手机预览卡片” */
+        .hero-preview {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .phone-frame {
+            width: 260px;
+            max-width: 100%;
+            border-radius: 26px;
+            background: radial-gradient(circle at top, #005FFF, #020617);
+            padding: 12px;
+            box-shadow:
+                0 18px 45px rgba(15,23,42,0.45),
+                0 0 0 1px rgba(255,255,255,0.08);
+            color: #fff;
+            position: relative;
+        }
+
+        .phone-notch {
+            width: 88px;
+            height: 16px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.95);
+            margin: 0 auto 10px;
+        }
+
+        .phone-body {
+            border-radius: 18px;
+            background: linear-gradient(135deg,rgba(15,23,42,0.9),rgba(15,23,42,0.6));
+            padding: 14px;
+            display: grid;
+            gap: 8px;
+        }
+
+        .phone-badge {
+            font-size: 11px;
+            color: #E5E7EB;
+            opacity: 0.85;
+        }
+
+        .phone-card {
+            margin-top: 4px;
+            border-radius: 14px;
+            background: radial-gradient(circle at 20% 0%, #60A5FA, #1D4ED8);
+            padding: 12px;
+            box-shadow: 0 10px 26px rgba(37,99,235,0.5);
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .phone-card-left-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            opacity: 0.85;
+        }
+
+        .phone-card-left-main {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .phone-card-left-meta {
+            font-size: 11px;
+            opacity: 0.85;
+        }
+
+        .phone-brand-list {
+            display: grid;
+            gap: 4px;
+            font-size: 10px;
+            opacity: 0.95;
+        }
+
+        .phone-stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 11px;
+            opacity: 0.95;
+        }
+
+        .phone-tag-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .phone-tag {
+            padding: 3px 7px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.7);
+            font-size: 10px;
+        }
+
+        .phone-footer {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(148,163,184,0.45);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+        }
+
+        .phone-footer-pill {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.85);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .phone-badge-floating {
+            position: absolute;
+            right: -8px;
+            top: 32%;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.92);
+            font-size: 10px;
+            box-shadow: 0 12px 30px rgba(15,23,42,0.7);
+        }
+
+        /* 功能区块 */
+        .section {
+            margin-top: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .section-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0,1fr));
+            gap: 14px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.98);
+            border-radius: 14px;
+            padding: 14px;
+            border: 1px solid rgba(148,163,184,0.2);
+            box-shadow: 0 8px 20px rgba(15,23,42,0.06);
+        }
+
+        .feature-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 10px;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        .feature-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .feature-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* 使用步骤 */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 14px;
+        }
+
+        .step-card {
+            border-radius: 14px;
+            padding: 14px;
+            border: 1px dashed rgba(148,163,184,0.5);
+            background: linear-gradient(135deg,rgba(255,255,255,0.96),rgba(239,246,255,0.9));
+        }
+
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        /* FAQ & 安全 */
+        .two-col {
+            display: grid;
+            grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+            gap: 16px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.98);
+            border-radius: 14px;
+            padding: 14px;
+            border: 1px solid rgba(148,163,184,0.24);
+            box-shadow: 0 8px 24px rgba(15,23,42,0.08);
+            font-size: 13px;
+        }
+
+        .card h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .card ul {
+            margin-top: 6px;
+            padding-left: 18px;
+        }
+
+        .card ul li {
+            margin-bottom: 4px;
+            color: var(--text-muted);
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .pill {
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 11px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 24px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .footer a {
+            color: var(--primary);
+        }
+
+        @media (max-width: 840px) {
+            .hero {
+                grid-template-columns: minmax(0,1fr);
+            }
+            .hero-preview {
+                order: -1;
+            }
+            .features-grid,
+            .steps-grid,
+            .two-col {
+                grid-template-columns: minmax(0,1fr);
+            }
+        }
+
+        @media (max-width: 540px) {
+            .nav-right {
+                display: none;
+            }
+            .page {
+                padding-inline: 14px;
+            }
+            .hero {
+                padding-top: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <!-- 顶部导航 -->
+    <header class="nav">
+        <div class="nav-left">
+            <div class="logo-circle">CV</div>
+            <div>
+                <div class="brand-name">CardVerse</div>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="nav-link" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+                Features
+            </div>
+            <div class="nav-link" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">
+                How it works
+            </div>
+            <div class="nav-link" onclick="document.getElementById('security').scrollIntoView({behavior:'smooth'})">
+                Security
+            </div>
+            <div class="nav-badge">
+                <span class="nav-badge-dot"></span>
+                <span>iOS app • Coming soon</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero 区 -->
+    <section class="hero">
+        <div>
+            <div class="hero-label">
+                <span class="hero-label-pill">New</span>
+                <span>Global gift card exchange platform</span>
+            </div>
+            <h1 class="hero-title">
+                Instant, secure gift card exchange with <span>CardVerse</span>.
+            </h1>
+            <p class="hero-subtitle">
+                Turn unused gift cards into real value in minutes. CardVerse supports leading global brands like Amazon, Walmart, Starbucks, Visa and more.
+            </p>
+
+            <div class="hero-bullets">
+                <div class="hero-bullet">
+                    <div class="hero-bullet-dot">✓</div>
+                    <div>Best rates guaranteed – our smart price engine finds the most competitive offers.</div>
+                </div>
+                <div class="hero-bullet">
+                    <div class="hero-bullet-dot">✓</div>
+                    <div>Bank-level security – all transactions are protected by end-to-end encryption.</div>
+                </div>
+                <div class="hero-bullet">
+                    <div class="hero-bullet-dot">✓</div>
+                    <div>Fast & simple – just a few steps to complete your exchange.</div>
+                </div>
+            </div>
+
+            <div class="hero-actions">
+                <button class="btn-primary">
+                    <span class="icon"></span>
+                    <span>Download on the App Store</span>
+                </button>
+                <button class="btn-secondary" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">
+                    <span>See how CardVerse works</span> <span>›</span>
+                </button>
+            </div>
+            <div class="hero-meta">
+                No hidden fees. No spam. <span>Made for global users.</span>
+            </div>
+        </div>
+
+        <div class="hero-preview">
+            <div class="phone-frame">
+                <div class="phone-notch"></div>
+                <div class="phone-body">
+                    <div class="phone-badge">CardVerse • Live market</div>
+
+                    <div class="phone-card">
+                        <div>
+                            <div class="phone-card-left-title">Best rate today</div>
+                            <div class="phone-card-left-main">+18.5%</div>
+                            <div class="phone-card-left-meta">Average bonus on selected brands</div>
+                        </div>
+                        <div class="phone-brand-list">
+                            <div>• Amazon · Starbucks · Walmart</div>
+                            <div>• Visa · PlayStation · Netflix</div>
+                        </div>
+                    </div>
+
+                    <div class="phone-stat-row">
+                        <span>Trusted users</span>
+                        <span>12,380+</span>
+                    </div>
+                    <div class="phone-stat-row">
+                        <span>Avg. exchange time</span>
+                        <span>&lt; 3 min</span>
+                    </div>
+
+                    <div class="phone-tag-row">
+                        <span class="phone-tag">End-to-end encryption</span>
+                        <span class="phone-tag">Multi-currency</span>
+                        <span class="phone-tag">Instant quotes</span>
+                    </div>
+
+                    <div class="phone-footer">
+                        <span>Today’s top deal: Amazon gift card</span>
+                        <span class="phone-footer-pill">
+                            <span>Start exchange</span> <span>›</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="phone-badge-floating">
+                    Live rate updates · 24/7
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能亮点 -->
+    <section class="section" id="features">
+        <div class="section-header">
+            <div class="section-title">Why CardVerse</div>
+            <div class="section-sub">Built for global gift card users, traders and digital shoppers.</div>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💹</div>
+                <div class="feature-title">Smart pricing engine</div>
+                <div class="feature-desc">
+                    CardVerse automatically compares real-time offers to provide the most competitive exchange rates, tailored to your card type and region.
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <div class="feature-title">Bank-level security</div>
+                <div class="feature-desc">
+                    All requests are transmitted over secure channels with end-to-end encryption. Risk controls and anomaly detection help keep your assets safe.
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">Fast and intuitive</div>
+                <div class="feature-desc">
+                    From entering card details to confirming your exchange, the entire experience is optimized to be completed in just a few simple steps.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 使用步骤 -->
+    <section class="section" id="how-it-works">
+        <div class="section-header">
+            <div class="section-title">How CardVerse works</div>
+            <div class="section-sub">From unused gift card to instant value, in three simple steps.</div>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-badge">1</div>
+                <div class="feature-title">Add your card</div>
+                <div class="feature-desc">
+                    Choose your card brand and region, then enter or scan your gift card details securely inside the app.
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-badge">2</div>
+                <div class="feature-title">Get a live quote</div>
+                <div class="feature-desc">
+                    Our pricing engine calculates an instant rate based on brand, value, and market conditions—no hidden fees.
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-badge">3</div>
+                <div class="feature-title">Confirm exchange</div>
+                <div class="feature-desc">
+                    Review the quote and confirm. Track your order status in real time until the exchange is completed.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 安全与 FAQ -->
+    <section class="section" id="security">
+        <div class="two-col">
+            <div class="card">
+                <h3>Security & compliance</h3>
+                <p>
+                    CardVerse is designed with a security-first mindset. All card details and personal data are handled through encrypted channels and never exposed in plain text.
+                </p>
+                <ul>
+                    <li>End-to-end encryption for all sensitive data</li>
+                    <li>Risk control and transaction monitoring</li>
+                    <li>Multiple verification layers for suspicious activity</li>
+                </ul>
+                <div class="pill-row">
+                    <span class="pill">Encrypted</span>
+                    <span class="pill">Risk-Controlled</span>
+                    <span class="pill">Privacy-Oriented</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>FAQ</h3>
+                <p><strong>Which brands are supported?</strong><br/>
+                    CardVerse currently supports Amazon, Walmart, Starbucks, Visa and more major global brands. Coverage will continue to expand.
+                </p>
+                <p style="margin-top:6px;"><strong>Is CardVerse available in my country?</strong><br/>
+                    Availability may vary by region. Please check inside the app to see which brands and currencies are supported in your location.
+                </p>
+                <p style="margin-top:6px;"><strong>How long does an exchange take?</strong><br/>
+                    Most exchanges can be completed within a few minutes after verification, depending on the brand and card status.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div>© <span id="year"></span> CardVerse. All rights reserved.</div>
+        <div>
+            <a href="#" target="_blank" rel="noopener">GitHub</a> ·
+            <a href="#" target="_blank" rel="noopener">Privacy Policy</a> ·
+            <a href="#" target="_blank" rel="noopener">Support</a>
+        </div>
+    </footer>
+</div>
+
+<script>
+    // 自动年份
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
